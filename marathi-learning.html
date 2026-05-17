@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मराठी शिकूया! | Let's Learn Marathi!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF7A00;
+    --green: #138808;
+    --blue: #1565C0;
+    --purple: #6A1B9A;
+    --pink: #E91E8C;
+    --yellow: #FFD600;
+    --teal: #00897B;
+    --bg: #FFF8EE;
+    --text: #2D1B00;
+    --shadow: 0 6px 20px rgba(0,0,0,0.12);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #FF7A00 0%, #FF3D00 40%, #B71C1C 100%);
+    padding: 18px 24px; text-align: center; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: '🌟✨🌟✨🌟✨🌟✨🌟✨🌟✨🌟';
+    position: absolute; top: 4px; left: 0; right: 0;
+    font-size: 14px; opacity: 0.6; letter-spacing: 4px;
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem); color: white;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.25); letter-spacing: 1px;
+  }
+  header p { color: #FFE0B2; font-size: 1rem; margin-top: 4px; font-weight: 600; }
+
+  .voice-banner {
+    background: #FFF3E0; border-bottom: 2px solid #FFB347;
+    padding: 8px 16px; text-align: center; font-size: 0.85rem; color: #5D4037;
+  }
+  .voice-banner a { color: var(--saffron); font-weight: 700; text-decoration: none; }
+  .voice-banner a:hover { text-decoration: underline; }
+  .vstatus { font-weight: 700; }
+  .vstatus.good { color: var(--green); }
+  .vstatus.warn { color: #E65100; }
+
+  nav {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 16px 20px; background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    justify-content: center; position: sticky; top: 0; z-index: 100;
+  }
+  nav button {
+    font-family: 'Baloo 2', cursive; font-size: 0.9rem; font-weight: 600;
+    border: none; border-radius: 30px; padding: 8px 14px;
+    cursor: pointer; transition: all 0.25s;
+    display: flex; align-items: center; gap: 6px; color: white;
+  }
+  nav button:hover, nav button.active { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  .btn-home { background: #607D8B; }
+  .btn-vowels { background: #FF7A00; }
+  .btn-consonants { background: #1565C0; }
+  .btn-barakhadi { background: #6A1B9A; }
+  .btn-trace { background: linear-gradient(135deg,#00897B,#00695C); }
+  .btn-fruits { background: #E91E8C; }
+  .btn-body { background: #138808; }
+  .btn-flowers { background: #F06292; }
+  .btn-numbers { background: #FF6F00; }
+  .btn-colors { background: #0277BD; }
+  .btn-days { background: #00897B; }
+  .btn-months { background: #5E35B1; }
+  .btn-quiz { background: linear-gradient(135deg,#FFD600,#FF6F00); color: #2D1B00 !important; }
+
+  .section { display: none; padding: 24px 16px; max-width: 1100px; margin: 0 auto; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive; font-size: 1.8rem;
+    text-align: center; margin-bottom: 8px; color: var(--saffron);
+  }
+  .section-title span { font-size: 1rem; color: #888; display: block; font-family: 'Nunito', sans-serif; }
+  .section-tip {
+    background: #FFF3E0; border-left: 4px solid var(--saffron);
+    padding: 10px 14px; margin: 0 auto 20px; max-width: 720px;
+    border-radius: 8px; font-size: 0.88rem; color: #5D4037;
+  }
+  .section-tip strong { color: var(--saffron); }
+
+  /* LETTER GRID */
+  .letter-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 14px;
+  }
+  .letter-card {
+    background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 16px 8px 12px; text-align: center; cursor: pointer;
+    transition: all 0.2s; border: 3px solid transparent;
+  }
+  .letter-card:hover, .letter-card:active {
+    transform: translateY(-5px) scale(1.05);
+    border-color: var(--saffron);
+    box-shadow: 0 12px 30px rgba(255,122,0,0.25);
+  }
+  .letter-card .devanagari { font-family: 'Baloo 2', cursive; font-size: 2.6rem; line-height: 1; color: var(--text); }
+  .letter-card .roman { font-size: 0.78rem; color: #888; margin-top: 4px; font-weight: 700; }
+  .vowel-card { background: linear-gradient(135deg,#FFF3E0,#FFECB3); }
+  .consonant-card { background: linear-gradient(135deg,#E3F2FD,#BBDEFB); }
+
+  .barakhadi-container { overflow-x: auto; }
+  .barakhadi-table { border-collapse: separate; border-spacing: 6px; width: 100%; min-width: 700px; }
+  .barakhadi-table th {
+    background: var(--saffron); color: white; padding: 10px 6px;
+    border-radius: 10px; font-family: 'Baloo 2', cursive; font-size: 1.1rem;
+    text-align: center; white-space: nowrap;
+  }
+  .barakhadi-table th .roman-small { font-size: 0.65rem; display: block; opacity: 0.85; }
+  .barakhadi-table td {
+    background: white; border-radius: 10px; padding: 8px 4px; text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08); cursor: pointer;
+    transition: all 0.2s; min-width: 60px;
+  }
+  .barakhadi-table td:hover { background: #FFF3E0; transform: scale(1.08); }
+  .barakhadi-table td .dev { font-family: 'Baloo 2', cursive; font-size: 1.5rem; display: block; }
+  .barakhadi-table td .rom { font-size: 0.65rem; color: #888; font-weight: 700; }
+  .barakhadi-table .row-header { background: linear-gradient(135deg,#1565C0,#42A5F5); color: white; }
+  .barakhadi-table .row-header .dev { color: white; font-size: 1.6rem; }
+  .barakhadi-table .row-header .rom { color: #BBD; }
+
+  .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .word-card {
+    background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 12px 14px; text-align: center; cursor: pointer;
+    transition: all 0.2s; border: 3px solid transparent;
+  }
+  .word-card:hover { transform: translateY(-5px); border-color: var(--pink); box-shadow: 0 12px 30px rgba(233,30,140,0.2); }
+  .word-card .emoji { font-size: 2.8rem; }
+  .word-card .marathi { font-family: 'Baloo 2', cursive; font-size: 1.4rem; color: var(--text); margin-top: 8px; }
+  .word-card .english { font-size: 0.8rem; color: #888; font-weight: 700; margin-top: 3px; }
+  .word-card .roman { font-size: 0.72rem; color: var(--saffron); font-weight: 700; margin-top: 2px; }
+  .syllables {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed #DDD;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+  }
+  .syl-chip {
+    background: #FFF3E0; color: var(--saffron); padding: 3px 8px;
+    border-radius: 8px; font-family: 'Baloo 2', cursive; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.15s; border: 1px solid transparent;
+    display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1;
+  }
+  .syl-chip:hover { background: var(--saffron); color: white; transform: scale(1.1); }
+  .syl-rom { font-size: 0.6rem; opacity: 0.75; font-family: 'Nunito', sans-serif; font-weight: 700; margin-top: 1px; }
+  .syl-chip:hover .syl-rom { opacity: 1; color: #FFE0B2; }
+
+  .popup-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .popup-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+  .popup-box {
+    background: white; border-radius: 28px; padding: 36px 32px 28px;
+    text-align: center; max-width: 420px; width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35); position: relative;
+  }
+  .popup-box .big-letter { font-family: 'Baloo 2', cursive; font-size: 5rem; color: var(--saffron); line-height: 1; }
+  .popup-box .popup-roman { font-size: 1.4rem; color: #666; font-weight: 700; margin: 6px 0; }
+  .popup-box .popup-example {
+    font-size: 1rem; color: var(--text); margin-top: 10px;
+    background: #FFF3E0; border-radius: 12px; padding: 12px 14px;
+  }
+  .ex-marathi { font-family: 'Baloo 2', cursive; font-size: 1.5rem; cursor: pointer; }
+  .ex-marathi:hover { color: var(--saffron); }
+  .popup-close {
+    position: absolute; top: 12px; right: 16px; background: #FFF3E0;
+    border: none; border-radius: 50%; width: 36px; height: 36px;
+    font-size: 1.2rem; cursor: pointer; font-weight: 800; color: var(--saffron);
+  }
+  .speak-btn {
+    background: var(--saffron); color: white; border: none; border-radius: 20px;
+    padding: 10px 18px; font-size: 0.95rem; font-family: 'Baloo 2', cursive;
+    cursor: pointer; margin: 14px 4px 0; transition: all 0.2s;
+  }
+  .speak-btn:hover { background: #E05A00; transform: scale(1.05); }
+  .speak-btn.secondary { background: #1565C0; }
+  .speak-btn.secondary:hover { background: #0D47A1; }
+  .speak-btn.google { background: #4285F4; }
+  .speak-btn.google:hover { background: #3367D6; }
+
+  .quiz-area { max-width: 600px; margin: 0 auto; }
+  .quiz-question {
+    background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 30px 24px; text-align: center; margin-bottom: 20px;
+  }
+  .quiz-question .q-emoji { font-size: 4rem; }
+  .quiz-question .q-letter { font-family: 'Baloo 2', cursive; font-size: 4.5rem; color: var(--saffron); }
+  .quiz-question .q-prompt { font-size: 1.1rem; color: #666; font-weight: 700; margin-top: 8px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-opt {
+    background: white; border: 3px solid #E0E0E0; border-radius: 16px;
+    padding: 18px 12px; font-family: 'Baloo 2', cursive; font-size: 1.4rem;
+    cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .quiz-opt:hover { border-color: var(--saffron); background: #FFF3E0; transform: scale(1.03); }
+  .quiz-opt.correct { background: #E8F5E9; border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: #FFEBEE; border-color: #F44336; color: #F44336; }
+  .quiz-score {
+    background: linear-gradient(135deg,#FFD600,#FF6F00); border-radius: 16px;
+    padding: 14px 20px; text-align: center; font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem; color: white; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .quiz-feedback { text-align: center; font-size: 2rem; min-height: 50px; margin-bottom: 12px; }
+  .next-btn {
+    background: var(--saffron); color: white; border: none; border-radius: 20px;
+    padding: 12px 32px; font-size: 1.1rem; font-family: 'Baloo 2', cursive;
+    cursor: pointer; margin-top: 16px; display: block; width: 100%;
+  }
+  .next-btn:hover { background: #E05A00; }
+  .quiz-type-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .quiz-type-btn {
+    background: #F5F5F5; border: 2px solid #DDD; border-radius: 20px;
+    padding: 8px 16px; font-family: 'Baloo 2', cursive; cursor: pointer;
+    font-size: 0.9rem; transition: all 0.2s;
+  }
+  .quiz-type-btn.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+  .barakhadi-filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .bfbtn {
+    font-family: 'Baloo 2', cursive; font-size: 1rem;
+    padding: 6px 14px; border-radius: 20px; border: 2px solid #DDD;
+    background: white; cursor: pointer; transition: all 0.2s;
+  }
+  .bfbtn.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+  .number-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+  .number-card {
+    background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 10px; text-align: center; cursor: pointer;
+    transition: all 0.2s; border: 3px solid transparent;
+  }
+  .number-card:hover { transform: translateY(-4px); border-color: var(--saffron); }
+  .num-digit { font-family: 'Baloo 2', cursive; font-size: 2.5rem; color: var(--saffron); }
+  .num-marathi { font-family: 'Baloo 2', cursive; font-size: 1.5rem; color: var(--text); }
+  .num-arabic { font-size: 0.9rem; font-weight: 700; color: #888; }
+  .num-english { font-size: 0.7rem; color: #AAA; }
+  .num-section-title {
+    font-family: 'Baloo 2', cursive; font-size: 1.2rem;
+    color: var(--purple); margin: 20px 0 10px; text-align: center;
+  }
+
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .color-card {
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 30px 12px 18px; text-align: center; cursor: pointer;
+    transition: all 0.2s; color: white; border: 4px solid rgba(255,255,255,0.3);
+  }
+  .color-card:hover { transform: translateY(-5px) scale(1.04); }
+  .c-marathi { font-family: 'Baloo 2', cursive; font-size: 1.6rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+  .c-english { font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
+  .c-roman { font-size: 0.7rem; opacity: 0.75; }
+
+  .days-grid, .months-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .day-card, .month-card {
+    background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 20px 16px; cursor: pointer; transition: all 0.2s;
+    border: 3px solid transparent; text-align: center;
+  }
+  .day-card { border-left: 6px solid var(--blue); }
+  .day-card:hover { transform: translateY(-5px); border-color: var(--blue); box-shadow: 0 12px 30px rgba(21,101,192,0.2); }
+  .month-card { border-left: 6px solid var(--purple); }
+  .month-card:hover { transform: translateY(-5px); border-color: var(--purple); box-shadow: 0 12px 30px rgba(106,27,154,0.2); }
+  .day-emoji, .month-emoji { font-size: 2.4rem; }
+  .day-marathi, .month-marathi { font-family: 'Baloo 2', cursive; font-size: 1.6rem; color: var(--text); margin-top: 4px; }
+  .day-english, .month-english { font-size: 0.95rem; font-weight: 700; color: #666; margin-top: 2px; }
+  .day-roman, .month-roman { font-size: 0.78rem; color: var(--saffron); font-weight: 700; margin-top: 2px; }
+  .day-meaning, .month-meaning { font-size: 0.75rem; color: #999; margin-top: 6px; font-style: italic; }
+
+  .home-section { text-align: center; padding: 30px 16px; max-width: 850px; margin: 0 auto; }
+  .home-section .big-emoji { font-size: 5rem; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin-top: 30px; }
+  .home-card {
+    border-radius: 20px; padding: 22px 12px; cursor: pointer;
+    transition: all 0.25s; color: white; font-family: 'Baloo 2', cursive;
+    font-size: 1rem; text-align: center; box-shadow: var(--shadow);
+    border: 3px solid rgba(255,255,255,0.25);
+  }
+  .home-card:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 18px 40px rgba(0,0,0,0.2); }
+  .hc-emoji { font-size: 2.4rem; }
+  .hc-label { margin-top: 8px; font-size: 0.95rem; font-weight: 700; }
+  .hc-sub { font-size: 0.7rem; opacity: 0.85; font-family: 'Nunito'; }
+
+  /* ===== TRACING SECTION ===== */
+  .trace-container {
+    max-width: 720px; margin: 0 auto;
+  }
+  .trace-picker {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px;
+  }
+  .trace-cat-btn {
+    background: #F5F5F5; border: 2px solid #DDD; border-radius: 20px;
+    padding: 8px 16px; font-family: 'Baloo 2', cursive; cursor: pointer;
+    font-size: 0.95rem; transition: all 0.2s;
+  }
+  .trace-cat-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
+  .trace-letter-strip {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 20px; max-height: 120px; overflow-y: auto;
+    background: white; padding: 10px; border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .trace-pick {
+    background: #FFF3E0; border: 2px solid transparent;
+    border-radius: 10px; padding: 6px 12px;
+    font-family: 'Baloo 2', cursive; font-size: 1.3rem;
+    cursor: pointer; transition: all 0.15s;
+    min-width: 44px; text-align: center;
+  }
+  .trace-pick:hover { background: var(--saffron); color: white; transform: scale(1.1); }
+  .trace-pick.active { background: var(--teal); color: white; border-color: var(--teal); }
+  .trace-canvas-wrapper {
+    background: white; border-radius: 24px; box-shadow: var(--shadow);
+    padding: 20px; text-align: center; position: relative;
+  }
+  .trace-info {
+    margin-bottom: 16px;
+  }
+  .trace-info .trace-target {
+    font-family: 'Baloo 2', cursive; font-size: 1.5rem; color: var(--teal);
+  }
+  .trace-info .trace-sound {
+    color: #888; font-size: 0.9rem; font-weight: 700; margin-top: 2px;
+  }
+  .trace-canvas-stage {
+    position: relative;
+    width: 100%; max-width: 380px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    background: #FAFAFA;
+    border-radius: 18px;
+    border: 3px dashed #BBDEFB;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .trace-ghost {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(180px, 60vw, 280px);
+    color: #DDDDDD;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  #traceCanvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .trace-actions {
+    margin-top: 16px;
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  }
+  .trace-btn {
+    background: var(--teal); color: white; border: none;
+    border-radius: 20px; padding: 10px 18px; font-size: 0.95rem;
+    font-family: 'Baloo 2', cursive; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .trace-btn:hover { transform: scale(1.05); }
+  .trace-btn.clear { background: #F44336; }
+  .trace-btn.clear:hover { background: #C62828; }
+  .trace-btn.hear { background: var(--saffron); }
+  .trace-btn.hear:hover { background: #E05A00; }
+  .trace-btn.demo { background: var(--purple); }
+  .trace-btn.demo:hover { background: #4A148C; }
+  .trace-btn.next { background: var(--blue); }
+  .trace-btn.next:hover { background: #0D47A1; }
+  .trace-color-picker {
+    display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap;
+  }
+  .trace-color-swatch {
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+    border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: transform 0.15s;
+  }
+  .trace-color-swatch:hover { transform: scale(1.15); }
+  .trace-color-swatch.active { border-color: var(--saffron); transform: scale(1.2); }
+  .trace-stroke-picker {
+    display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 8px;
+    font-size: 0.85rem; color: #666;
+  }
+  .stroke-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #333; border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stroke-btn.active { border-color: var(--saffron); }
+  .stroke-btn.small { width: 22px; height: 22px; }
+  .stroke-btn.small::after { content: ''; width: 4px; height: 4px; background: white; border-radius: 50%; }
+  .stroke-btn.medium::after { content: ''; width: 8px; height: 8px; background: white; border-radius: 50%; }
+  .stroke-btn.large { width: 34px; height: 34px; }
+  .stroke-btn.large::after { content: ''; width: 14px; height: 14px; background: white; border-radius: 50%; }
+  .trace-success {
+    background: linear-gradient(135deg,#43A047,#1B5E20);
+    color: white; padding: 12px 20px; border-radius: 14px;
+    font-family: 'Baloo 2', cursive; font-size: 1.1rem;
+    margin-top: 12px; display: none;
+  }
+  .trace-success.show { display: block; animation: fadeIn 0.4s; }
+
+  footer {
+    text-align: center; padding: 20px; color: #777; font-size: 0.85rem;
+    background: white; margin-top: 40px; line-height: 1.7;
+  }
+  footer a { color: var(--saffron); text-decoration: none; font-weight: 700; }
+  footer a:hover { text-decoration: underline; }
+
+  @media(max-width:500px) {
+    .letter-grid { grid-template-columns: repeat(auto-fill,minmax(80px,1fr)); gap:10px; }
+    .word-grid { grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); }
+    .quiz-options { grid-template-columns: 1fr; }
+    .popup-box { padding: 24px 18px; }
+    .days-grid, .months-grid { grid-template-columns: 1fr 1fr; }
+    .trace-ghost { font-size: 60vw; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 मराठी शिकूया! 🌟</h1>
+  <p>Let's Learn Marathi! — Fun for Kids</p>
+</header>
+
+<div class="voice-banner">
+  🔊 Voice: <span class="vstatus warn" id="voiceStatus">Checking...</span>
+  &nbsp;|&nbsp;
+  🌐 Tap any word, then click <strong>"Hear on Google"</strong> for authentic Google Translate pronunciation
+</div>
+
+<nav id="mainNav">
+  <button class="btn-home" onclick="showSection('home')">🏠 Home</button>
+  <button class="btn-vowels" onclick="showSection('vowels')">🅐 Vowels</button>
+  <button class="btn-consonants" onclick="showSection('consonants')">ক Consonants</button>
+  <button class="btn-barakhadi" onclick="showSection('barakhadi')">📋 Barakhadi</button>
+  <button class="btn-trace" onclick="showSection('trace')">✏️ Trace</button>
+  <button class="btn-fruits" onclick="showSection('fruits')">🍎 Fruits</button>
+  <button class="btn-body" onclick="showSection('body')">🖐️ Body</button>
+  <button class="btn-flowers" onclick="showSection('flowers')">🌸 Flowers</button>
+  <button class="btn-numbers" onclick="showSection('numbers')">🔢 Numbers</button>
+  <button class="btn-colors" onclick="showSection('colors')">🎨 Colors</button>
+  <button class="btn-days" onclick="showSection('days')">📅 Days</button>
+  <button class="btn-months" onclick="showSection('months')">🗓️ Months</button>
+  <button class="btn-quiz" onclick="showSection('quiz')">🎯 Quiz</button>
+</nav>
+
+<div id="section-home" class="section active">
+  <div class="home-section">
+    <div class="big-emoji">🌟</div>
+    <h2 style="font-family:'Baloo 2';font-size:2rem;color:var(--saffron);margin-top:16px;">नमस्कार! Hello!</h2>
+    <p style="color:#666;margin-top:8px;font-size:1rem;">Tap any topic below to start learning Marathi!</p>
+    <p style="color:#999;margin-top:6px;font-size:0.85rem;">💡 Tap any card, word, syllable, or letter to hear it</p>
+    <div class="home-grid">
+      <div class="home-card" style="background:linear-gradient(135deg,#FF7A00,#FF3D00)" onclick="showSection('vowels')"><div class="hc-emoji">अ</div><div class="hc-label">Vowels</div><div class="hc-sub">स्वर</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#1565C0,#0D47A1)" onclick="showSection('consonants')"><div class="hc-emoji">क</div><div class="hc-label">Consonants</div><div class="hc-sub">व्यंजन</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)" onclick="showSection('barakhadi')"><div class="hc-emoji">का</div><div class="hc-label">Barakhadi</div><div class="hc-sub">का, कि, की...</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#00897B,#00695C)" onclick="showSection('trace')"><div class="hc-emoji">✏️</div><div class="hc-label">Trace!</div><div class="hc-sub">Learn to write</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#E91E8C,#AD1457)" onclick="showSection('fruits')"><div class="hc-emoji">🍎</div><div class="hc-label">Fruits</div><div class="hc-sub">फळे</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#138808,#1B5E20)" onclick="showSection('body')"><div class="hc-emoji">🖐️</div><div class="hc-label">Body</div><div class="hc-sub">शरीर</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#F06292,#C2185B)" onclick="showSection('flowers')"><div class="hc-emoji">🌸</div><div class="hc-label">Flowers</div><div class="hc-sub">फुले</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#FF6F00,#E65100)" onclick="showSection('numbers')"><div class="hc-emoji">१</div><div class="hc-label">Numbers</div><div class="hc-sub">0–50</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#0277BD,#01579B)" onclick="showSection('colors')"><div class="hc-emoji">🎨</div><div class="hc-label">Colors</div><div class="hc-sub">रंग</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#00897B,#00695C)" onclick="showSection('days')"><div class="hc-emoji">📅</div><div class="hc-label">Days</div><div class="hc-sub">वार</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#5E35B1,#311B92)" onclick="showSection('months')"><div class="hc-emoji">🗓️</div><div class="hc-label">Months</div><div class="hc-sub">महिने</div></div>
+      <div class="home-card" style="background:linear-gradient(135deg,#FFD600,#FF6F00);color:#2D1B00" onclick="showSection('quiz')"><div class="hc-emoji">🎯</div><div class="hc-label" style="color:#2D1B00">Quiz</div><div class="hc-sub" style="color:#555">Test yourself!</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="section-vowels" class="section">
+  <div class="section-title">स्वर — Vowels <span>Tap each vowel to see an example</span></div>
+  <div class="section-tip">💡 <strong>Tip:</strong> The popup plays the example word, then click <strong>"Hear on Google"</strong> for the most accurate pronunciation!</div>
+  <div class="letter-grid" id="vowelGrid"></div>
+</div>
+
+<div id="section-consonants" class="section">
+  <div class="section-title">व्यंजन — Consonants <span>Tap each letter to see an example word</span></div>
+  <div class="section-tip">💡 <strong>Tip:</strong> For accurate sound, use <strong>"Hear on Google"</strong> button in the popup — it opens Google Translate's perfect pronunciation!</div>
+  <div class="letter-grid" id="consonantGrid"></div>
+</div>
+
+<div id="section-barakhadi" class="section">
+  <div class="section-title">बाराखडी — Barakhadi <span>Tap any cell to hear it</span></div>
+  <div class="barakhadi-filter" id="barakhadiFilter"></div>
+  <div class="barakhadi-container">
+    <table class="barakhadi-table" id="barakhadiTable"></table>
+  </div>
+</div>
+
+<!-- ============ TRACE SECTION ============ -->
+<div id="section-trace" class="section">
+  <div class="section-title">✏️ Trace & Write <span>Practice writing Marathi letters and numbers!</span></div>
+  <div class="section-tip">💡 <strong>How to use:</strong> Pick a letter or number below, then trace over the gray outline with your finger (on tablet/phone) or mouse. Press <strong>"Show How"</strong> to watch it being written!</div>
+
+  <div class="trace-container">
+    <!-- Category picker -->
+    <div class="trace-picker">
+      <button class="trace-cat-btn active" onclick="setTraceCategory('vowels',this)">Vowels (स्वर)</button>
+      <button class="trace-cat-btn" onclick="setTraceCategory('consonants',this)">Consonants (व्यंजन)</button>
+      <button class="trace-cat-btn" onclick="setTraceCategory('numbers',this)">Numbers (0–10)</button>
+      <button class="trace-cat-btn" onclick="setTraceCategory('numbersHindi',this)">Numbers (मराठी)</button>
+    </div>
+
+    <!-- Letter strip -->
+    <div class="trace-letter-strip" id="traceLetterStrip"></div>
+
+    <!-- Canvas -->
+    <div class="trace-canvas-wrapper">
+      <div class="trace-info">
+        <div class="trace-target" id="traceTargetLabel">Pick a letter to trace</div>
+        <div class="trace-sound" id="traceTargetSound"></div>
+      </div>
+
+      <div class="trace-canvas-stage">
+        <div class="trace-ghost" id="traceGhost"></div>
+        <canvas id="traceCanvas"></canvas>
+      </div>
+
+      <!-- Stroke size picker -->
+      <div class="trace-stroke-picker">
+        <span>Pen size:</span>
+        <div class="stroke-btn small" onclick="setStrokeSize(6,this)"></div>
+        <div class="stroke-btn medium active" onclick="setStrokeSize(12,this)"></div>
+        <div class="stroke-btn large" onclick="setStrokeSize(20,this)"></div>
+      </div>
+
+      <!-- Color picker -->
+      <div class="trace-color-picker">
+        <div class="trace-color-swatch active" style="background:#1565C0" onclick="setStrokeColor('#1565C0',this)"></div>
+        <div class="trace-color-swatch" style="background:#E53935" onclick="setStrokeColor('#E53935',this)"></div>
+        <div class="trace-color-swatch" style="background:#43A047" onclick="setStrokeColor('#43A047',this)"></div>
+        <div class="trace-color-swatch" style="background:#FF6F00" onclick="setStrokeColor('#FF6F00',this)"></div>
+        <div class="trace-color-swatch" style="background:#8E24AA" onclick="setStrokeColor('#8E24AA',this)"></div>
+        <div class="trace-color-swatch" style="background:#212121" onclick="setStrokeColor('#212121',this)"></div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="trace-actions">
+        <button class="trace-btn hear" onclick="hearTraceLetter()">🔊 Hear Sound</button>
+        <button class="trace-btn demo" onclick="demoTraceLetter()">👀 Show How</button>
+        <button class="trace-btn clear" onclick="clearTrace()">🗑️ Clear</button>
+        <button class="trace-btn next" onclick="nextTraceLetter()">➡️ Next</button>
+      </div>
+
+      <div class="trace-success" id="traceSuccess">🎉 Great job! शाब्बास! Try the next letter or trace again!</div>
+    </div>
+  </div>
+</div>
+
+<div id="section-fruits" class="section">
+  <div class="section-title">फळे — Fruits <span>Tap the word OR tap each syllable!</span></div>
+  <div class="section-tip">💡 <strong>Syllables:</strong> The little chunks under each word break it into smaller pieces. Tap each one to hear it!</div>
+  <div class="word-grid" id="fruitsGrid"></div>
+</div>
+
+<div id="section-body" class="section">
+  <div class="section-title">शरीराचे अवयव — Body Parts <span>Tap the word OR each syllable!</span></div>
+  <div class="word-grid" id="bodyGrid"></div>
+</div>
+
+<div id="section-flowers" class="section">
+  <div class="section-title">फुले — Flowers <span>Tap the word OR each syllable!</span></div>
+  <div class="word-grid" id="flowersGrid"></div>
+</div>
+
+<div id="section-numbers" class="section">
+  <div class="section-title">संख्या — Numbers <span>Marathi numbers 0–50 (tap to hear)</span></div>
+  <div class="num-section-title">0–10 (शून्य ते दहा)</div><div class="number-grid" id="numbersGrid1"></div>
+  <div class="num-section-title">11–20 (अकरा ते वीस)</div><div class="number-grid" id="numbersGrid2"></div>
+  <div class="num-section-title">21–30 (एकवीस ते तीस)</div><div class="number-grid" id="numbersGrid3"></div>
+  <div class="num-section-title">31–40 (एकतीस ते चाळीस)</div><div class="number-grid" id="numbersGrid4"></div>
+  <div class="num-section-title">41–50 (एक्केचाळीस ते पन्नास)</div><div class="number-grid" id="numbersGrid5"></div>
+</div>
+
+<div id="section-colors" class="section">
+  <div class="section-title">रंग — Colors <span>Tap to hear it!</span></div>
+  <div class="color-grid" id="colorsGrid"></div>
+</div>
+
+<div id="section-days" class="section">
+  <div class="section-title">आठवड्याचे वार — Days of the Week <span>Each day ends with "-वार" (vaar) meaning "day"</span></div>
+  <div class="section-tip">💡 Days are named after planets! रवि = Sun, सोम = Moon, मंगळ = Mars, बुध = Mercury, गुरु = Jupiter, शुक्र = Venus, शनि = Saturn.</div>
+  <div class="days-grid" id="daysGrid"></div>
+</div>
+
+<div id="section-months" class="section">
+  <div class="section-title">महिने — Months <span>English months in Marathi</span></div>
+  <div class="months-grid" id="monthsGridEng"></div>
+  <div class="num-section-title">मराठी पारंपारिक महिने — Traditional Marathi Months</div>
+  <div class="section-tip">💡 The traditional Marathi year begins with <strong>चैत्र (Chaitra)</strong> in mid-March on Gudi Padwa!</div>
+  <div class="months-grid" id="monthsGridMar"></div>
+</div>
+
+<div id="section-quiz" class="section">
+  <div class="section-title">🎯 Quiz — परीक्षा <span>Test what you've learned!</span></div>
+  <div class="quiz-area">
+    <div class="quiz-type-btns">
+      <button class="quiz-type-btn active" onclick="setQuizType('vowels',this)">Vowels</button>
+      <button class="quiz-type-btn" onclick="setQuizType('consonants',this)">Consonants</button>
+      <button class="quiz-type-btn" onclick="setQuizType('fruits',this)">Fruits</button>
+      <button class="quiz-type-btn" onclick="setQuizType('body',this)">Body</button>
+      <button class="quiz-type-btn" onclick="setQuizType('numbers',this)">Numbers</button>
+      <button class="quiz-type-btn" onclick="setQuizType('colors',this)">Colors</button>
+      <button class="quiz-type-btn" onclick="setQuizType('days',this)">Days</button>
+      <button class="quiz-type-btn" onclick="setQuizType('months',this)">Months</button>
+    </div>
+    <div class="quiz-score" id="quizScore">⭐ Score: 0 | ✅ 0 right | ❌ 0 wrong</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-question" id="quizQuestion"><div style="font-family:'Baloo 2';font-size:1.2rem;color:#666">Press "Next Question" to start!</div></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <button class="next-btn" onclick="nextQuiz()">▶ Next Question</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup" onclick="closePopup(event)">
+  <div class="popup-box">
+    <button class="popup-close" onclick="document.getElementById('popup').classList.remove('show')">✕</button>
+    <div class="big-letter" id="popupLetter"></div>
+    <div class="popup-roman" id="popupRoman"></div>
+    <div class="popup-example" id="popupExample"></div>
+    <div>
+      <button class="speak-btn" onclick="speakText(currentPopupLetter)">🔊 Letter</button>
+      <button class="speak-btn secondary" onclick="speakText(currentPopupExampleWord)">🔊 Word</button>
+      <button class="speak-btn google" onclick="openGoogleTranslate(currentPopupExampleWord)">🌐 Hear on Google</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  🌟 Made with love for Marathi learners | मराठी शिकूया! 🌟<br>
+  <small>For most authentic pronunciation, use the <strong>"Hear on Google"</strong> button — it opens Google Translate which has high-quality Marathi voice</small>
+</footer>
+
+<script>
+// ============ DATA ============
+const VOWELS = [
+  {d:'अ',r:'a',ex:'अनार',exRom:'Anar',exEn:'Pomegranate'},
+  {d:'आ',r:'aa',ex:'आई',exRom:'Aai',exEn:'Mother'},
+  {d:'इ',r:'i',ex:'इमारत',exRom:'Imarat',exEn:'Building'},
+  {d:'ई',r:'ee',ex:'ईश्वर',exRom:'Ishwar',exEn:'God'},
+  {d:'उ',r:'u',ex:'उंट',exRom:'Unt',exEn:'Camel'},
+  {d:'ऊ',r:'oo',ex:'ऊस',exRom:'Oos',exEn:'Sugarcane'},
+  {d:'ऋ',r:'ru',ex:'ऋषी',exRom:'Rushi',exEn:'Sage'},
+  {d:'ए',r:'e',ex:'एक',exRom:'Ek',exEn:'One'},
+  {d:'ऐ',r:'ai',ex:'ऐट',exRom:'Ait',exEn:'Style'},
+  {d:'ओ',r:'o',ex:'ओठ',exRom:'Oth',exEn:'Lip'},
+  {d:'औ',r:'au',ex:'औषध',exRom:'Aushadh',exEn:'Medicine'},
+  {d:'अं',r:'an',ex:'अंगठी',exRom:'Angathi',exEn:'Ring'},
+  {d:'अः',r:'ah',ex:'दुःख',exRom:'Dukha',exEn:'Sorrow'},
+];
+
+const CONSONANTS = [
+  {d:'क',r:'ka',ex:'कमळ',exRom:'Kamal',exEn:'Lotus'},
+  {d:'ख',r:'kha',ex:'खरगोश',exRom:'Khargosh',exEn:'Rabbit'},
+  {d:'ग',r:'ga',ex:'गाय',exRom:'Gaay',exEn:'Cow'},
+  {d:'घ',r:'gha',ex:'घर',exRom:'Ghar',exEn:'House'},
+  {d:'ङ',r:'nga',ex:'वाङ्मय',exRom:'Vangmay',exEn:'Literature'},
+  {d:'च',r:'cha',ex:'चंद्र',exRom:'Chandra',exEn:'Moon'},
+  {d:'छ',r:'chha',ex:'छत्री',exRom:'Chhatri',exEn:'Umbrella'},
+  {d:'ज',r:'ja',ex:'जहाज',exRom:'Jahaj',exEn:'Ship'},
+  {d:'झ',r:'jha',ex:'झाड',exRom:'Jhad',exEn:'Tree'},
+  {d:'ञ',r:'nya',ex:'पंच',exRom:'Panch',exEn:'Five'},
+  {d:'ट',r:'Ta',ex:'टोपी',exRom:'Topi',exEn:'Hat'},
+  {d:'ठ',r:'Tha',ex:'ठसा',exRom:'Thasa',exEn:'Stamp'},
+  {d:'ड',r:'Da',ex:'डोळे',exRom:'Dole',exEn:'Eyes'},
+  {d:'ढ',r:'Dha',ex:'ढोल',exRom:'Dhol',exEn:'Drum'},
+  {d:'ण',r:'Na',ex:'बाण',exRom:'Baan',exEn:'Arrow'},
+  {d:'त',r:'ta',ex:'तारा',exRom:'Tara',exEn:'Star'},
+  {d:'थ',r:'tha',ex:'थंड',exRom:'Thand',exEn:'Cold'},
+  {d:'द',r:'da',ex:'दगड',exRom:'Dagad',exEn:'Stone'},
+  {d:'ध',r:'dha',ex:'धनुष्य',exRom:'Dhanushya',exEn:'Bow'},
+  {d:'न',r:'na',ex:'नाक',exRom:'Naak',exEn:'Nose'},
+  {d:'प',r:'pa',ex:'पाणी',exRom:'Paani',exEn:'Water'},
+  {d:'फ',r:'pha',ex:'फूल',exRom:'Phool',exEn:'Flower'},
+  {d:'ब',r:'ba',ex:'बदक',exRom:'Badak',exEn:'Duck'},
+  {d:'भ',r:'bha',ex:'भात',exRom:'Bhaat',exEn:'Rice'},
+  {d:'म',r:'ma',ex:'माणूस',exRom:'Manus',exEn:'Person'},
+  {d:'य',r:'ya',ex:'यात्रा',exRom:'Yatra',exEn:'Journey'},
+  {d:'र',r:'ra',ex:'रस्ता',exRom:'Rasta',exEn:'Road'},
+  {d:'ल',r:'la',ex:'लाल',exRom:'Laal',exEn:'Red'},
+  {d:'व',r:'va',ex:'वाघ',exRom:'Vaagh',exEn:'Tiger'},
+  {d:'श',r:'sha',ex:'शाळा',exRom:'Shala',exEn:'School'},
+  {d:'ष',r:'Sha',ex:'षट्कोण',exRom:'Shatkona',exEn:'Hexagon'},
+  {d:'स',r:'sa',ex:'सूर्य',exRom:'Surya',exEn:'Sun'},
+  {d:'ह',r:'ha',ex:'हत्ती',exRom:'Hatti',exEn:'Elephant'},
+  {d:'ळ',r:'La',ex:'काळा',exRom:'Kala',exEn:'Black'},
+  {d:'क्ष',r:'ksha',ex:'क्षण',exRom:'Kshan',exEn:'Moment'},
+  {d:'ज्ञ',r:'dnya',ex:'ज्ञान',exRom:'Dnyan',exEn:'Knowledge'},
+];
+
+const BARAKHADI_CONSONANTS = [
+  {d:'क',r:'k'},{d:'ख',r:'kh'},{d:'ग',r:'g'},{d:'घ',r:'gh'},
+  {d:'च',r:'ch'},{d:'ज',r:'j'},{d:'ट',r:'T'},{d:'त',r:'t'},
+  {d:'द',r:'d'},{d:'न',r:'n'},{d:'प',r:'p'},{d:'ब',r:'b'},
+  {d:'म',r:'m'},{d:'र',r:'r'},{d:'ल',r:'l'},{d:'व',r:'v'},
+  {d:'स',r:'s'},{d:'ह',r:'h'},
+];
+
+const VOWEL_MATRAS = [
+  {matra:'',suffix:'a'},{matra:'ा',suffix:'aa'},{matra:'ि',suffix:'i'},
+  {matra:'ी',suffix:'ee'},{matra:'ु',suffix:'u'},{matra:'ू',suffix:'oo'},
+  {matra:'े',suffix:'e'},{matra:'ै',suffix:'ai'},{matra:'ो',suffix:'o'},
+  {matra:'ौ',suffix:'au'},{matra:'ं',suffix:'an'},{matra:'ः',suffix:'ah'},
+];
+
+const FRUITS = [
+  {e:'🍎',m:'सफरचंद',r:'Safarchand',en:'Apple',syl:[['स','sa'],['फ','pha'],['र','ra'],['चंद','chand']]},
+  {e:'🍌',m:'केळ',r:'Kel',en:'Banana',syl:[['के','ke'],['ळ','La']]},
+  {e:'🥭',m:'आंबा',r:'Aamba',en:'Mango',syl:[['आं','aan'],['बा','baa']]},
+  {e:'🍊',m:'संत्रा',r:'Santra',en:'Orange',syl:[['सं','san'],['त्रा','traa']]},
+  {e:'🍇',m:'द्राक्षे',r:'Drakshe',en:'Grapes',syl:[['द्रा','draa'],['क्षे','kshe']]},
+  {e:'🍓',m:'स्ट्रॉबेरी',r:'Strawberry',en:'Strawberry',syl:[['स्ट्रॉ','straw'],['बे','be'],['री','ree']]},
+  {e:'🍉',m:'कलिंगड',r:'Kalingad',en:'Watermelon',syl:[['क','ka'],['लिं','lin'],['गड','gad']]},
+  {e:'🍍',m:'अननस',r:'Ananas',en:'Pineapple',syl:[['अ','a'],['न','na'],['नस','nas']]},
+  {e:'🍐',m:'पेअर',r:'Pear',en:'Pear',syl:[['पे','pe'],['अर','ar']]},
+  {e:'🍋',m:'लिंबू',r:'Limbu',en:'Lemon',syl:[['लिं','lim'],['बू','boo']]},
+  {e:'🥝',m:'किवी',r:'Kivi',en:'Kiwi',syl:[['कि','ki'],['वी','vee']]},
+  {e:'🍒',m:'चेरी',r:'Cherry',en:'Cherry',syl:[['चे','che'],['री','ree']]},
+  {e:'🥥',m:'नारळ',r:'Naral',en:'Coconut',syl:[['ना','naa'],['रळ','raL']]},
+  {e:'🍈',m:'खरबूज',r:'Kharbooj',en:'Melon',syl:[['ख','kha'],['र','ra'],['बूज','booj']]},
+  {e:'🫐',m:'जांभूळ',r:'Jambhul',en:'Jamun',syl:[['जां','jaan'],['भूळ','bhooL']]},
+  {e:'🍏',m:'पेरू',r:'Peru',en:'Guava',syl:[['पे','pe'],['रू','roo']]},
+  {e:'🍮',m:'सीताफळ',r:'Sitaphal',en:'Custard Apple',syl:[['सी','see'],['ता','taa'],['फळ','phaL']]},
+  {e:'🍈',m:'पपई',r:'Papai',en:'Papaya',syl:[['प','pa'],['प','pa'],['ई','ee']]},
+];
+
+const BODY = [
+  {e:'👁️',m:'डोळे',r:'Dole',en:'Eyes',syl:[['डो','Do'],['ळे','Le']]},
+  {e:'👃',m:'नाक',r:'Naak',en:'Nose',syl:[['ना','naa'],['क','k']]},
+  {e:'👄',m:'तोंड',r:'Tond',en:'Mouth',syl:[['तों','ton'],['ड','D']]},
+  {e:'👂',m:'कान',r:'Kaan',en:'Ear',syl:[['का','kaa'],['न','n']]},
+  {e:'💇',m:'केस',r:'Kes',en:'Hair',syl:[['के','ke'],['स','s']]},
+  {e:'🦷',m:'दात',r:'Daat',en:'Teeth',syl:[['दा','daa'],['त','t']]},
+  {e:'👅',m:'जीभ',r:'Jeebh',en:'Tongue',syl:[['जी','jee'],['भ','bh']]},
+  {e:'🤲',m:'हात',r:'Haat',en:'Hands',syl:[['हा','haa'],['त','t']]},
+  {e:'🦶',m:'पाय',r:'Paay',en:'Feet/Legs',syl:[['पा','paa'],['य','y']]},
+  {e:'🖐️',m:'बोट',r:'Bot',en:'Finger',syl:[['बो','bo'],['ट','T']]},
+  {e:'💪',m:'दंड',r:'Dand',en:'Arm',syl:[['दं','dan'],['ड','d']]},
+  {e:'🫀',m:'हृदय',r:'Hridaya',en:'Heart',syl:[['हृ','hri'],['द','da'],['य','ya']]},
+  {e:'🧠',m:'मेंदू',r:'Mendu',en:'Brain',syl:[['में','men'],['दू','doo']]},
+  {e:'🫁',m:'फुफ्फुस',r:'Phupphus',en:'Lungs',syl:[['फु','phu'],['फ्फु','pphu'],['स','s']]},
+  {e:'🦴',m:'हाड',r:'Haad',en:'Bone',syl:[['हा','haa'],['ड','D']]},
+  {e:'👶',m:'डोके',r:'Doke',en:'Head',syl:[['डो','Do'],['के','ke']]},
+  {e:'🤸',m:'पोट',r:'Pot',en:'Stomach',syl:[['पो','po'],['ट','T']]},
+  {e:'🫳',m:'गुडघा',r:'Gudgha',en:'Knee',syl:[['गु','gu'],['ड','D'],['घा','ghaa']]},
+  {e:'🦵',m:'मांडी',r:'Mandi',en:'Thigh',syl:[['मां','maan'],['डी','Dee']]},
+  {e:'👆',m:'खांदा',r:'Khanda',en:'Shoulder',syl:[['खां','khaan'],['दा','daa']]},
+];
+
+const FLOWERS = [
+  {e:'🌹',m:'गुलाब',r:'Gulaab',en:'Rose',syl:[['गु','gu'],['लाब','laab']]},
+  {e:'🌻',m:'सूर्यफूल',r:'Suryaphool',en:'Sunflower',syl:[['सू','soor'],['र्य','rya'],['फूल','phool']]},
+  {e:'🌺',m:'जास्वंद',r:'Jaswand',en:'Hibiscus',syl:[['जा','jaa'],['स्वं','svan'],['द','d']]},
+  {e:'🌼',m:'झेंडू',r:'Jhendu',en:'Marigold',syl:[['झें','jhen'],['डू','Doo']]},
+  {e:'💐',m:'मोगरा',r:'Mogra',en:'Jasmine',syl:[['मो','mo'],['ग','ga'],['रा','raa']]},
+  {e:'🪷',m:'कमळ',r:'Kamal',en:'Lotus',syl:[['क','ka'],['मळ','maL']]},
+  {e:'🌸',m:'चाफा',r:'Chafa',en:'Plumeria',syl:[['चा','chaa'],['फा','phaa']]},
+  {e:'🌷',m:'गुलछडी',r:'Gulchadi',en:'Tuberose',syl:[['गुल','gul'],['छ','chha'],['डी','Dee']]},
+  {e:'🌿',m:'पाने',r:'Pane',en:'Leaves',syl:[['पा','paa'],['ने','ne']]},
+  {e:'🌾',m:'गहू',r:'Gahu',en:'Wheat',syl:[['ग','ga'],['हू','hoo']]},
+  {e:'🌵',m:'निवडुंग',r:'Nivadung',en:'Cactus',syl:[['नि','ni'],['व','va'],['डुं','Dun'],['ग','g']]},
+  {e:'🌴',m:'ताड',r:'Taad',en:'Palm',syl:[['ता','taa'],['ड','D']]},
+];
+
+const NUMBERS_DATA = [
+  [0,'०','शून्य','Shoonya','Zero'],[1,'१','एक','Ek','One'],[2,'२','दोन','Don','Two'],
+  [3,'३','तीन','Teen','Three'],[4,'४','चार','Chaar','Four'],[5,'५','पाच','Paach','Five'],
+  [6,'६','सहा','Saha','Six'],[7,'७','सात','Saat','Seven'],[8,'८','आठ','Aath','Eight'],
+  [9,'९','नऊ','Nau','Nine'],[10,'१०','दहा','Daha','Ten'],
+  [11,'११','अकरा','Akra','Eleven'],[12,'१२','बारा','Baara','Twelve'],
+  [13,'१३','तेरा','Tera','Thirteen'],[14,'१४','चौदा','Chauda','Fourteen'],
+  [15,'१५','पंधरा','Pandhara','Fifteen'],[16,'१६','सोळा','Sola','Sixteen'],
+  [17,'१७','सतरा','Satara','Seventeen'],[18,'१८','अठरा','Athara','Eighteen'],
+  [19,'१९','एकोणीस','Ekonees','Nineteen'],[20,'२०','वीस','Vees','Twenty'],
+  [21,'२१','एकवीस','Ekavees','Twenty-one'],[22,'२२','बावीस','Bavees','Twenty-two'],
+  [23,'२३','तेवीस','Tevees','Twenty-three'],[24,'२४','चोवीस','Chovees','Twenty-four'],
+  [25,'२५','पंचवीस','Panchavees','Twenty-five'],[26,'२६','सव्वीस','Savvees','Twenty-six'],
+  [27,'२७','सत्तावीस','Sattaavees','Twenty-seven'],[28,'२८','अठ्ठावीस','Aththavees','Twenty-eight'],
+  [29,'२९','एकोणतीस','Ekontees','Twenty-nine'],[30,'३०','तीस','Tees','Thirty'],
+  [31,'३१','एकतीस','Ekatees','Thirty-one'],[32,'३२','बत्तीस','Battees','Thirty-two'],
+  [33,'३३','तेहतीस','Tehatees','Thirty-three'],[34,'३४','चौतीस','Chautees','Thirty-four'],
+  [35,'३५','पस्तीस','Pastees','Thirty-five'],[36,'३६','छत्तीस','Chhattees','Thirty-six'],
+  [37,'३७','सदतीस','Sadatees','Thirty-seven'],[38,'३८','अडतीस','Adatees','Thirty-eight'],
+  [39,'३९','एकोणचाळीस','Ekonchaalees','Thirty-nine'],[40,'४०','चाळीस','Chaalees','Forty'],
+  [41,'४१','एक्केचाळीस','Ekkechaalees','Forty-one'],[42,'४२','बेचाळीस','Bechaalees','Forty-two'],
+  [43,'४३','त्रेचाळीस','Trechaalees','Forty-three'],[44,'४४','चव्वेचाळीस','Chavvechaalees','Forty-four'],
+  [45,'४५','पंचेचाळीस','Panchechaalees','Forty-five'],[46,'४६','सेहेचाळीस','Sehechaalees','Forty-six'],
+  [47,'४७','सत्तेचाळीस','Sattechaalees','Forty-seven'],[48,'४८','अठ्ठेचाळीस','Aththechaalees','Forty-eight'],
+  [49,'४९','एकोणपन्नास','Ekonpannas','Forty-nine'],[50,'५०','पन्नास','Pannas','Fifty'],
+];
+const NUMBERS = NUMBERS_DATA.map(n => ({arabic:n[0],marNum:n[1],m:n[2],r:n[3],en:n[4]}));
+
+const COLORS = [
+  {m:'लाल',r:'Laal',en:'Red',hex:'#E53935'},
+  {m:'निळा',r:'Neela',en:'Blue',hex:'#1E88E5'},
+  {m:'हिरवा',r:'Hirva',en:'Green',hex:'#43A047'},
+  {m:'पिवळा',r:'Pivla',en:'Yellow',hex:'#F9A825'},
+  {m:'केशरी',r:'Keshari',en:'Orange',hex:'#FB8C00'},
+  {m:'जांभळा',r:'Jaambhla',en:'Purple',hex:'#8E24AA'},
+  {m:'गुलाबी',r:'Gulaabi',en:'Pink',hex:'#E91E63'},
+  {m:'काळा',r:'Kaala',en:'Black',hex:'#212121'},
+  {m:'पांढरा',r:'Pandhara',en:'White',hex:'#90A4AE'},
+  {m:'तपकिरी',r:'Tapakiri',en:'Brown',hex:'#6D4C41'},
+  {m:'राखाडी',r:'Raakhadi',en:'Grey',hex:'#757575'},
+  {m:'सोनेरी',r:'Soneri',en:'Golden',hex:'#FFB300'},
+];
+
+const DAYS = [
+  {emoji:'☀️',m:'रविवार',r:'Ravivaar',en:'Sunday',meaning:'Day of Sun (रवि)',syl:[['र','ra'],['वि','vi'],['वार','vaar']]},
+  {emoji:'🌙',m:'सोमवार',r:'Somvaar',en:'Monday',meaning:'Day of Moon (सोम)',syl:[['सोम','som'],['वार','vaar']]},
+  {emoji:'🔴',m:'मंगळवार',r:'Mangalvaar',en:'Tuesday',meaning:'Day of Mars (मंगळ)',syl:[['मं','man'],['गळ','gaL'],['वार','vaar']]},
+  {emoji:'💚',m:'बुधवार',r:'Budhvaar',en:'Wednesday',meaning:'Day of Mercury (बुध)',syl:[['बुध','budh'],['वार','vaar']]},
+  {emoji:'💛',m:'गुरुवार',r:'Guruvaar',en:'Thursday',meaning:'Day of Jupiter (गुरु)',syl:[['गु','gu'],['रु','ru'],['वार','vaar']]},
+  {emoji:'💖',m:'शुक्रवार',r:'Shukravaar',en:'Friday',meaning:'Day of Venus (शुक्र)',syl:[['शुक्र','shukra'],['वार','vaar']]},
+  {emoji:'🪐',m:'शनिवार',r:'Shanivaar',en:'Saturday',meaning:'Day of Saturn (शनि)',syl:[['श','sha'],['नि','ni'],['वार','vaar']]},
+];
+
+const MONTHS_ENG = [
+  {emoji:'❄️',m:'जानेवारी',r:'Janevaari',en:'January',syl:[['जा','jaa'],['ने','ne'],['वा','vaa'],['री','ree']]},
+  {emoji:'💕',m:'फेब्रुवारी',r:'Februaari',en:'February',syl:[['फेब्रु','phebru'],['वा','vaa'],['री','ree']]},
+  {emoji:'🌷',m:'मार्च',r:'March',en:'March',syl:[['मा','maa'],['र्च','rch']]},
+  {emoji:'🌸',m:'एप्रिल',r:'April',en:'April',syl:[['ए','e'],['प्रिल','pril']]},
+  {emoji:'☀️',m:'मे',r:'May',en:'May',syl:[['मे','me']]},
+  {emoji:'🌧️',m:'जून',r:'June',en:'June',syl:[['जू','joo'],['न','n']]},
+  {emoji:'⛈️',m:'जुलै',r:'Julai',en:'July',syl:[['जु','ju'],['लै','lai']]},
+  {emoji:'🌽',m:'ऑगस्ट',r:'August',en:'August',syl:[['ऑ','au'],['ग','ga'],['स्ट','sT']]},
+  {emoji:'🍂',m:'सप्टेंबर',r:'September',en:'September',syl:[['स','sa'],['प्टें','pTen'],['बर','bar']]},
+  {emoji:'🎃',m:'ऑक्टोबर',r:'October',en:'October',syl:[['ऑक्','auk'],['टो','To'],['बर','bar']]},
+  {emoji:'🦃',m:'नोव्हेंबर',r:'November',en:'November',syl:[['नो','no'],['व्हें','vhen'],['बर','bar']]},
+  {emoji:'🎄',m:'डिसेंबर',r:'December',en:'December',syl:[['डि','Di'],['सें','sen'],['बर','bar']]},
+];
+
+const MONTHS_MAR = [
+  {emoji:'🌸',m:'चैत्र',r:'Chaitra',en:'Mar–Apr',meaning:'Gudi Padwa, Hindu New Year',syl:[['चै','chai'],['त्र','tra']]},
+  {emoji:'🌾',m:'वैशाख',r:'Vaishakh',en:'Apr–May',meaning:'Akshaya Tritiya, Buddha Purnima',syl:[['वै','vai'],['शाख','shaakh']]},
+  {emoji:'☀️',m:'ज्येष्ठ',r:'Jyeshtha',en:'May–Jun',meaning:'Vat Purnima',syl:[['ज्ये','jye'],['ष्ठ','shTha']]},
+  {emoji:'🌧️',m:'आषाढ',r:'Aashaadh',en:'Jun–Jul',meaning:'Ashadhi Ekadashi, Guru Purnima',syl:[['आ','aa'],['षाढ','shaaDh']]},
+  {emoji:'🌿',m:'श्रावण',r:'Shraavan',en:'Jul–Aug',meaning:'Nag Panchami, Raksha Bandhan',syl:[['श्रा','shraa'],['वण','vaN']]},
+  {emoji:'🐘',m:'भाद्रपद',r:'Bhaadrapad',en:'Aug–Sep',meaning:'Ganesh Chaturthi',syl:[['भा','bhaa'],['द्र','dra'],['पद','pad']]},
+  {emoji:'🪔',m:'आश्विन',r:'Ashwin',en:'Sep–Oct',meaning:'Navratri, Dasara',syl:[['आ','aa'],['श्वि','shvi'],['न','n']]},
+  {emoji:'🎆',m:'कार्तिक',r:'Kaartik',en:'Oct–Nov',meaning:'Diwali, Bhai Dooj',syl:[['कार्','kaar'],['तिक','tik']]},
+  {emoji:'❄️',m:'मार्गशीर्ष',r:'Maargasheersh',en:'Nov–Dec',meaning:'Datta Jayanti',syl:[['मार्ग','maarg'],['शी','shee'],['र्ष','rsh']]},
+  {emoji:'🌬️',m:'पौष',r:'Paush',en:'Dec–Jan',meaning:'Makar Sankranti',syl:[['पौ','pau'],['ष','sh']]},
+  {emoji:'🕉️',m:'माघ',r:'Maagh',en:'Jan–Feb',meaning:'Mahashivratri',syl:[['मा','maa'],['घ','gh']]},
+  {emoji:'🎨',m:'फाल्गुन',r:'Phaalgun',en:'Feb–Mar',meaning:'Holi',syl:[['फाल्','phaal'],['गुन','gun']]},
+];
+
+// ============ RENDER ============
+function renderVowels() {
+  document.getElementById('vowelGrid').innerHTML = VOWELS.map(v => `
+    <div class="letter-card vowel-card" onclick='showLetterPopup(${JSON.stringify(v)})'>
+      <div class="devanagari">${v.d}</div><div class="roman">${v.r}</div>
+    </div>`).join('');
+}
+function renderConsonants() {
+  document.getElementById('consonantGrid').innerHTML = CONSONANTS.map(c => `
+    <div class="letter-card consonant-card" onclick='showLetterPopup(${JSON.stringify(c)})'>
+      <div class="devanagari">${c.d}</div><div class="roman">${c.r}</div>
+    </div>`).join('');
+}
+
+function renderBarakhadi(filterIdx) {
+  const filterDiv = document.getElementById('barakhadiFilter');
+  if (!filterDiv.children.length) {
+    filterDiv.innerHTML = `<button class="bfbtn active" onclick="renderBarakhadi(-1);setBFActive(this)">All</button>` +
+      BARAKHADI_CONSONANTS.map((c,i) => `<button class="bfbtn" onclick="renderBarakhadi(${i});setBFActive(this)">${c.d}</button>`).join('');
+  }
+  const table = document.getElementById('barakhadiTable');
+  const cons = (filterIdx === undefined || filterIdx === -1) ? BARAKHADI_CONSONANTS : [BARAKHADI_CONSONANTS[filterIdx]];
+  let html = '<thead><tr><th><span class="roman-small">Letter</span></th>';
+  VOWEL_MATRAS.forEach(vm => {
+    html += `<th>${vm.suffix === 'a' ? 'अ' : vm.matra || 'a'}<span class="roman-small">${vm.suffix}</span></th>`;
+  });
+  html += '</tr></thead><tbody>';
+  cons.forEach(c => {
+    html += `<tr><td class="row-header" onclick="speakText('${c.d}')"><span class="dev">${c.d}</span><span class="rom">${c.r}</span></td>`;
+    VOWEL_MATRAS.forEach(vm => {
+      const combined = c.d + vm.matra;
+      const pronunciation = c.r + vm.suffix;
+      html += `<td onclick="speakText('${combined}')" title="${pronunciation}"><span class="dev">${combined}</span><span class="rom">${pronunciation}</span></td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  table.innerHTML = html;
+}
+function setBFActive(btn) {
+  document.querySelectorAll('.bfbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderWords(containerId, data) {
+  document.getElementById(containerId).innerHTML = data.map(w => {
+    const sylHtml = w.syl ? `<div class="syllables">` +
+      w.syl.map(s => `<span class="syl-chip" onclick="event.stopPropagation();speakText('${s[0]}')">${s[0]}<span class="syl-rom">${s[1]}</span></span>`).join('') +
+      `</div>` : '';
+    return `
+      <div class="word-card" onclick="speakText('${w.m}')">
+        <div class="emoji">${w.e || ''}</div>
+        <div class="marathi">${w.m}</div>
+        <div class="english">${w.en}</div>
+        <div class="roman">${w.r}</div>
+        ${sylHtml}
+      </div>`;
+  }).join('');
+}
+
+function renderNumbers() {
+  const grids = [
+    ['numbersGrid1',0,10],['numbersGrid2',11,20],['numbersGrid3',21,30],
+    ['numbersGrid4',31,40],['numbersGrid5',41,50]
+  ];
+  grids.forEach(g => {
+    const subset = NUMBERS.filter(n => n.arabic >= g[1] && n.arabic <= g[2]);
+    document.getElementById(g[0]).innerHTML = subset.map(n => `
+      <div class="number-card" onclick="speakText('${n.m}')">
+        <div class="num-digit">${n.marNum}</div>
+        <div class="num-marathi">${n.m}</div>
+        <div class="num-arabic">${n.arabic}</div>
+        <div class="num-english">${n.en} · ${n.r}</div>
+      </div>`).join('');
+  });
+}
+
+function renderColors() {
+  document.getElementById('colorsGrid').innerHTML = COLORS.map(c => `
+    <div class="color-card" style="background:${c.hex}" onclick="speakText('${c.m}')">
+      <div class="c-marathi">${c.m}</div>
+      <div class="c-english">${c.en}</div>
+      <div class="c-roman">${c.r}</div>
+    </div>`).join('');
+}
+
+function renderDays() {
+  document.getElementById('daysGrid').innerHTML = DAYS.map(d => {
+    const sylHtml = `<div class="syllables">` +
+      d.syl.map(s => `<span class="syl-chip" onclick="event.stopPropagation();speakText('${s[0]}')">${s[0]}<span class="syl-rom">${s[1]}</span></span>`).join('') +
+      `</div>`;
+    return `
+      <div class="day-card" onclick="speakText('${d.m}')">
+        <div class="day-emoji">${d.emoji}</div>
+        <div class="day-marathi">${d.m}</div>
+        <div class="day-english">${d.en}</div>
+        <div class="day-roman">${d.r}</div>
+        <div class="day-meaning">${d.meaning}</div>
+        ${sylHtml}
+      </div>`;
+  }).join('');
+}
+
+function renderMonths() {
+  document.getElementById('monthsGridEng').innerHTML = MONTHS_ENG.map(m => {
+    const sylHtml = `<div class="syllables">` +
+      m.syl.map(s => `<span class="syl-chip" onclick="event.stopPropagation();speakText('${s[0]}')">${s[0]}<span class="syl-rom">${s[1]}</span></span>`).join('') +
+      `</div>`;
+    return `
+      <div class="month-card" onclick="speakText('${m.m}')">
+        <div class="month-emoji">${m.emoji}</div>
+        <div class="month-marathi">${m.m}</div>
+        <div class="month-english">${m.en}</div>
+        <div class="month-roman">${m.r}</div>
+        ${sylHtml}
+      </div>`;
+  }).join('');
+
+  document.getElementById('monthsGridMar').innerHTML = MONTHS_MAR.map(m => {
+    const sylHtml = `<div class="syllables">` +
+      m.syl.map(s => `<span class="syl-chip" onclick="event.stopPropagation();speakText('${s[0]}')">${s[0]}<span class="syl-rom">${s[1]}</span></span>`).join('') +
+      `</div>`;
+    return `
+      <div class="month-card" onclick="speakText('${m.m}')">
+        <div class="month-emoji">${m.emoji}</div>
+        <div class="month-marathi">${m.m}</div>
+        <div class="month-english">${m.en}</div>
+        <div class="month-roman">${m.r}</div>
+        <div class="month-meaning">${m.meaning}</div>
+        ${sylHtml}
+      </div>`;
+  }).join('');
+}
+
+// ============ POPUP ============
+let currentPopupLetter = '';
+let currentPopupExampleWord = '';
+
+function showLetterPopup(obj) {
+  document.getElementById('popupLetter').textContent = obj.d;
+  document.getElementById('popupRoman').textContent = obj.r;
+  document.getElementById('popupExample').innerHTML = `
+    <div class="ex-marathi" onclick="speakText('${obj.ex}')">${obj.ex} 🔊</div>
+    <div style="font-size:0.9rem;color:#666;margin-top:6px;font-weight:700">${obj.exRom}</div>
+    <div style="font-size:0.85rem;color:#888;margin-top:3px">= ${obj.exEn}</div>
+  `;
+  currentPopupLetter = obj.d;
+  currentPopupExampleWord = obj.ex;
+  document.getElementById('popup').classList.add('show');
+  setTimeout(() => speakText(obj.ex), 300);
+}
+
+function closePopup(e) {
+  if (e.target === document.getElementById('popup')) {
+    document.getElementById('popup').classList.remove('show');
+  }
+}
+
+function openGoogleTranslate(text) {
+  // Opens Google Translate with the Marathi word, ready for the user to click the speaker icon
+  const url = `https://translate.google.com/?sl=mr&tl=en&text=${encodeURIComponent(text)}&op=translate`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+// ============ SPEECH ============
+let preferredVoice = null;
+
+function initVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  const order = ['mr-IN','mr_IN','mr','hi-IN','hi_IN','hi'];
+  for (const code of order) {
+    const v = voices.find(vc =>
+      vc.lang === code ||
+      vc.lang.toLowerCase().replace('_','-') === code.toLowerCase().replace('_','-')
+    );
+    if (v) { preferredVoice = v; break; }
+  }
+  if (!preferredVoice) {
+    preferredVoice = voices.find(v => /marathi|hindi/i.test(v.name));
+  }
+  const status = document.getElementById('voiceStatus');
+  if (preferredVoice) {
+    const lang = preferredVoice.lang;
+    if (lang.startsWith('mr')) {
+      status.textContent = `✅ Marathi voice (${preferredVoice.name})`;
+      status.className = 'vstatus good';
+    } else if (lang.startsWith('hi')) {
+      status.textContent = `Hindi voice (closest to Marathi) — ${preferredVoice.name}`;
+      status.className = 'vstatus warn';
+    } else {
+      status.textContent = `Using ${preferredVoice.name} — may sound off`;
+      status.className = 'vstatus warn';
+    }
+  } else {
+    status.textContent = '⚠️ No Marathi/Hindi voice — use "Hear on Google" for best quality';
+    status.className = 'vstatus warn';
+  }
+}
+
+function speakText(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = (preferredVoice && preferredVoice.lang.startsWith('mr')) ? 'mr-IN' : 'hi-IN';
+  utterance.rate = 0.7;
+  utterance.pitch = 1.05;
+  if (preferredVoice) utterance.voice = preferredVoice;
+  window.speechSynthesis.speak(utterance);
+}
+
+// ============ TRACING ============
+let traceCategory = 'vowels';
+let traceItems = [];
+let traceCurrentIndex = 0;
+let traceCanvas, traceCtx;
+let traceDrawing = false;
+let traceLastX = 0, traceLastY = 0;
+let traceStrokeColor = '#1565C0';
+let traceStrokeSize = 12;
+let traceHasDrawn = false;
+
+function getTraceItems(cat) {
+  if (cat === 'vowels') return VOWELS.map(v => ({char: v.d, sound: v.r, name: v.r}));
+  if (cat === 'consonants') return CONSONANTS.map(c => ({char: c.d, sound: c.r, name: c.r}));
+  if (cat === 'numbers') return NUMBERS_DATA.filter(n => n[0] <= 10).map(n => ({char: String(n[0]), sound: n[3], name: n[4] + ' (' + n[2] + ')', mar: n[2]}));
+  if (cat === 'numbersHindi') return NUMBERS_DATA.filter(n => n[0] <= 10).map(n => ({char: n[1], sound: n[3], name: n[4] + ' (' + n[2] + ')', mar: n[2]}));
+  return [];
+}
+
+function setTraceCategory(cat, btn) {
+  traceCategory = cat;
+  document.querySelectorAll('.trace-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  traceItems = getTraceItems(cat);
+  traceCurrentIndex = 0;
+  renderTraceStrip();
+  loadTraceLetter(0);
+}
+
+function renderTraceStrip() {
+  const strip = document.getElementById('traceLetterStrip');
+  strip.innerHTML = traceItems.map((it, idx) => `
+    <div class="trace-pick ${idx === traceCurrentIndex ? 'active' : ''}" onclick="loadTraceLetter(${idx})">${it.char}</div>
+  `).join('');
+  // Scroll active into view
+  const active = strip.querySelector('.trace-pick.active');
+  if (active) active.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+}
+
+function loadTraceLetter(idx) {
+  traceCurrentIndex = idx;
+  const item = traceItems[idx];
+  if (!item) return;
+  document.getElementById('traceGhost').textContent = item.char;
+  document.getElementById('traceTargetLabel').textContent = item.char + ' — ' + item.name;
+  document.getElementById('traceTargetSound').textContent = '(Sound: ' + item.sound + ')';
+  clearTrace();
+  renderTraceStrip();
+  document.getElementById('traceSuccess').classList.remove('show');
+  // Auto play the sound when a new letter loads
+  setTimeout(() => {
+    if (item.mar) speakText(item.mar);
+    else speakText(item.char);
+  }, 250);
+}
+
+function nextTraceLetter() {
+  let next = traceCurrentIndex + 1;
+  if (next >= traceItems.length) next = 0;
+  loadTraceLetter(next);
+}
+
+function hearTraceLetter() {
+  const item = traceItems[traceCurrentIndex];
+  if (item) speakText(item.mar || item.char);
+}
+
+function demoTraceLetter() {
+  // Animate the trace: draw the letter on the canvas in slow strokes by rendering it gradually
+  const item = traceItems[traceCurrentIndex];
+  if (!item) return;
+  clearTrace();
+  const stage = traceCanvas.parentElement;
+  const w = traceCanvas.width;
+  const h = traceCanvas.height;
+  traceCtx.save();
+  traceCtx.font = `${Math.floor(h * 0.7)}px 'Baloo 2', cursive`;
+  traceCtx.textAlign = 'center';
+  traceCtx.textBaseline = 'middle';
+  traceCtx.strokeStyle = traceStrokeColor;
+  traceCtx.lineWidth = 4;
+  traceCtx.fillStyle = traceStrokeColor;
+
+  // Animate by drawing the letter with increasing opacity, then fading in stroke
+  let alpha = 0;
+  const animate = () => {
+    traceCtx.clearRect(0, 0, w, h);
+    traceCtx.globalAlpha = alpha;
+    traceCtx.fillText(item.char, w/2, h/2);
+    alpha += 0.04;
+    if (alpha < 1) requestAnimationFrame(animate);
+    else {
+      traceCtx.globalAlpha = 1;
+      // After demo, clear so kid can trace
+      setTimeout(() => {
+        clearTrace();
+      }, 1500);
+    }
+  };
+  animate();
+  traceCtx.restore();
+  // Also speak it
+  hearTraceLetter();
+}
+
+function setupTraceCanvas() {
+  traceCanvas = document.getElementById('traceCanvas');
+  if (!traceCanvas) return;
+  traceCtx = traceCanvas.getContext('2d');
+
+  const resize = () => {
+    const rect = traceCanvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    traceCanvas.width = rect.width * dpr;
+    traceCanvas.height = rect.height * dpr;
+    traceCanvas.style.width = rect.width + 'px';
+    traceCanvas.style.height = rect.height + 'px';
+    traceCtx.scale(dpr, dpr);
+    traceCtx.lineCap = 'round';
+    traceCtx.lineJoin = 'round';
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Get position relative to canvas, accounting for DPR
+  const getPos = (e) => {
+    const rect = traceCanvas.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return {x, y};
+  };
+
+  const startDraw = (e) => {
+    e.preventDefault();
+    traceDrawing = true;
+    traceHasDrawn = true;
+    const pos = getPos(e);
+    traceLastX = pos.x;
+    traceLastY = pos.y;
+    // Draw initial dot
+    traceCtx.beginPath();
+    traceCtx.fillStyle = traceStrokeColor;
+    traceCtx.arc(pos.x, pos.y, traceStrokeSize/2, 0, Math.PI*2);
+    traceCtx.fill();
+  };
+
+  const draw = (e) => {
+    if (!traceDrawing) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    traceCtx.beginPath();
+    traceCtx.strokeStyle = traceStrokeColor;
+    traceCtx.lineWidth = traceStrokeSize;
+    traceCtx.moveTo(traceLastX, traceLastY);
+    traceCtx.lineTo(pos.x, pos.y);
+    traceCtx.stroke();
+    traceLastX = pos.x;
+    traceLastY = pos.y;
+  };
+
+  const endDraw = (e) => {
+    if (traceDrawing && traceHasDrawn) {
+      // Show success message after a small delay
+      setTimeout(() => {
+        document.getElementById('traceSuccess').classList.add('show');
+      }, 200);
+    }
+    traceDrawing = false;
+  };
+
+  traceCanvas.addEventListener('mousedown', startDraw);
+  traceCanvas.addEventListener('mousemove', draw);
+  traceCanvas.addEventListener('mouseup', endDraw);
+  traceCanvas.addEventListener('mouseleave', endDraw);
+  traceCanvas.addEventListener('touchstart', startDraw, {passive:false});
+  traceCanvas.addEventListener('touchmove', draw, {passive:false});
+  traceCanvas.addEventListener('touchend', endDraw);
+}
+
+function clearTrace() {
+  if (!traceCtx || !traceCanvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  traceCtx.clearRect(0, 0, traceCanvas.width / dpr, traceCanvas.height / dpr);
+  document.getElementById('traceSuccess').classList.remove('show');
+  traceHasDrawn = false;
+}
+
+function setStrokeColor(color, el) {
+  traceStrokeColor = color;
+  document.querySelectorAll('.trace-color-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setStrokeSize(size, el) {
+  traceStrokeSize = size;
+  document.querySelectorAll('.stroke-btn').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ============ QUIZ ============
+let quizType = 'vowels';
+let quizScore = 0, quizRight = 0, quizWrong = 0;
+let quizAnswered = false;
+
+function setQuizType(type, btn) {
+  quizType = type;
+  document.querySelectorAll('.quiz-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  quizScore = quizRight = quizWrong = 0;
+  updateQuizScore();
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizOptions').innerHTML = '';
+  document.getElementById('quizQuestion').innerHTML = '<div style="font-family:\'Baloo 2\';font-size:1.2rem;color:#666">Press "Next Question" to start!</div>';
+}
+
+function getQuizPool() {
+  if (quizType === 'vowels') return VOWELS.map(v => ({display: v.d, answer: v.r, type: 'letter', speak: v.ex}));
+  if (quizType === 'consonants') return CONSONANTS.map(c => ({display: c.d, answer: c.r, type: 'letter', speak: c.ex}));
+  if (quizType === 'fruits') return FRUITS.map(f => ({display: f.e + ' ' + f.en, answer: f.m, type: 'word', speak: f.m}));
+  if (quizType === 'body') return BODY.map(b => ({display: b.e + ' ' + b.en, answer: b.m, type: 'word', speak: b.m}));
+  if (quizType === 'numbers') return NUMBERS.map(n => ({display: n.arabic + ' (' + n.en + ')', answer: n.m, type: 'number', speak: n.m}));
+  if (quizType === 'colors') return COLORS.map(c => ({display: c.en, answer: c.m, type: 'word', speak: c.m, hex: c.hex}));
+  if (quizType === 'days') return DAYS.map(d => ({display: d.emoji + ' ' + d.en, answer: d.m, type: 'word', speak: d.m}));
+  if (quizType === 'months') return MONTHS_ENG.map(m => ({display: m.emoji + ' ' + m.en, answer: m.m, type: 'word', speak: m.m}));
+  return [];
+}
+
+function nextQuiz() {
+  quizAnswered = false;
+  const pool = getQuizPool();
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  const others = pool.filter(p => p.answer !== q.answer);
+  const wrong = [];
+  while (wrong.length < 3 && wrong.length < others.length) {
+    const pick = others[Math.floor(Math.random() * others.length)];
+    if (!wrong.find(w => w.answer === pick.answer)) wrong.push(pick);
+  }
+  const options = [...wrong.map(w => w.answer), q.answer].sort(() => Math.random() - 0.5);
+
+  const qDiv = document.getElementById('quizQuestion');
+  if (q.type === 'letter') {
+    qDiv.innerHTML = `<div class="q-letter">${q.display}</div><div class="q-prompt">What sound does this letter make?</div>`;
+  } else if (q.hex) {
+    qDiv.innerHTML = `<div style="background:${q.hex};border-radius:14px;padding:30px;color:white;font-size:1.2rem;font-weight:700;text-shadow:1px 1px 3px rgba(0,0,0,0.3)">What color is this?</div>`;
+  } else {
+    qDiv.innerHTML = `<div class="q-emoji">${q.display}</div><div class="q-prompt">What is this in Marathi?</div>`;
+  }
+
+  const optDiv = document.getElementById('quizOptions');
+  optDiv.innerHTML = options.map(opt => {
+    const safeOpt = String(opt).replace(/'/g,"\\'");
+    const safeCorrect = String(q.answer).replace(/'/g,"\\'");
+    const safeSpeak = String(q.speak).replace(/'/g,"\\'");
+    return `<button class="quiz-opt" onclick="checkAnswer(this,'${safeOpt}','${safeCorrect}','${safeSpeak}')">${opt}</button>`;
+  }).join('');
+
+  document.getElementById('quizFeedback').textContent = '';
+}
+
+function checkAnswer(btn, chosen, correct, speak) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const opts = document.querySelectorAll('.quiz-opt');
+  const feedback = document.getElementById('quizFeedback');
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    feedback.textContent = '🎉 शाब्बास! Correct!';
+    quizRight++; quizScore += 10;
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o => { if (o.textContent.trim() === correct) o.classList.add('correct'); });
+    feedback.textContent = '❌ Answer: ' + correct;
+    quizWrong++;
+  }
+  speakText(speak);
+  updateQuizScore();
+}
+
+function updateQuizScore() {
+  document.getElementById('quizScore').textContent = `⭐ Score: ${quizScore} | ✅ ${quizRight} right | ❌ ${quizWrong} wrong`;
+}
+
+// ============ NAVIGATION ============
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Setup trace canvas after section is visible (so getBoundingClientRect works)
+  if (id === 'trace') {
+    setTimeout(() => {
+      if (!traceCanvas) {
+        setupTraceCanvas();
+        traceItems = getTraceItems('vowels');
+        loadTraceLetter(0);
+      } else {
+        // Resize on re-show
+        const rect = traceCanvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        traceCanvas.width = rect.width * dpr;
+        traceCanvas.height = rect.height * dpr;
+        traceCanvas.style.width = rect.width + 'px';
+        traceCanvas.style.height = rect.height + 'px';
+        traceCtx.scale(dpr, dpr);
+        traceCtx.lineCap = 'round';
+        traceCtx.lineJoin = 'round';
+        loadTraceLetter(traceCurrentIndex);
+      }
+    }, 100);
+  }
+}
+
+// ============ INIT ============
+renderVowels();
+renderConsonants();
+renderBarakhadi(-1);
+renderWords('fruitsGrid', FRUITS);
+renderWords('bodyGrid', BODY);
+renderWords('flowersGrid', FLOWERS);
+renderNumbers();
+renderColors();
+renderDays();
+renderMonths();
+
+if (window.speechSynthesis) {
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+  setTimeout(initVoices, 500);
+  setTimeout(initVoices, 1500);
+}
+</script>
+</body>
+</html>
